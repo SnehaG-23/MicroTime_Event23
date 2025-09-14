@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroEvent</title>
+    <style>
+    body{ width:100%;
+    height:100vh;
+    text-align:center;
+    background: rgb(9, 9, 9);
+    color:white;}
+    .timeline { text-align: center; margin: 10px; }
+    .block { display:block; padding: 10px; }
+     input, textarea, select, button{border: 5px solid yellow;}
+  </style>
+</head>
+<body>
+    <h1><i>Day Timeline</i></h1>
+     <h2>Today Events :</h2> 
+  <div class="timeline"> <center>
+    {% for event in events %}
+      <div class="block">
+           <li>{{ event.title }} </li>
+      </div>
+    {% empty %}
+      <p>No events today.</p>
+    {% endfor %}
+    </center>
+  </div>
+
+  <h1>Add New Event</h1>
+  <form method="POST">
+
+    {% csrf_token %}
+    
+    <label>Title:</label><br>
+    <input type="text" name="title" required><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description" rows="4"></textarea><br><br>
+
+    <label>Mood:</label><br>
+    <select name="mood">
+      <option>Select</option>
+      <option value="stress">Stress</option>
+      <option value="escape">Escape</option>
+      <option value="Excitement">Excitement</option>
+      <option value="Happy">Happy</option>
+      <option value="Energitic">Energitic</option>
+      <option value="Sad">Sad</option>
+    </select><br><br>
+
+    <button type="submit">Add Event</button>
+  </form>
+    
+</body>
+</html>
